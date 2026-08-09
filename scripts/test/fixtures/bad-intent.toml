@@ -1,0 +1,23 @@
+schema = 1
+
+[profile]
+slug = "bad-intent"
+title = "Bad intent value"
+summary = "This profile uses an intent value that is not in the allowed enum."
+intent = "gaming"
+author = "hal0-ci"
+
+[runner]
+kind = "llama-server"
+lane = "rocm"
+
+[model]
+id = "some-model"
+
+[args]
+raw = "-ngl 99"
+
+[[history]]
+v = 1
+date = 2026-06-19
+note = "initial"

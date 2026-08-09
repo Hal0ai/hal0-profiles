@@ -1,0 +1,20 @@
+schema = 1
+
+[profile]
+slug = "bad-missing-args"
+title = "Missing args table"
+summary = "This profile omits the required [args] table entirely."
+intent = "chat"
+author = "hal0-ci"
+
+[runner]
+kind = "llama-server"
+lane = "rocm"
+
+[model]
+id = "some-model"
+
+[[history]]
+v = 1
+date = 2026-06-19
+note = "initial"

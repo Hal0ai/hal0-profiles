@@ -1,0 +1,28 @@
+schema = 1
+
+[profile]
+slug = "bad-history-order"
+title = "History not newest-first"
+summary = "This profile's history entries are ordered ascending instead of strictly descending."
+intent = "chat"
+author = "hal0-ci"
+
+[runner]
+kind = "llama-server"
+lane = "rocm"
+
+[model]
+id = "some-model"
+
+[args]
+raw = "-ngl 99"
+
+[[history]]
+v = 1
+date = 2026-06-01
+note = "initial"
+
+[[history]]
+v = 2
+date = 2026-06-19
+note = "bump"

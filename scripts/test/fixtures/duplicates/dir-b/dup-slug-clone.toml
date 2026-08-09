@@ -1,0 +1,23 @@
+schema = 1
+
+[profile]
+slug = "dup-slug"
+title = "Duplicate slug source B"
+summary = "Shares the same slug as dir-a's profile; filename intentionally differs so the two fixtures can be merged into one directory without a filesystem collision."
+intent = "chat"
+author = "hal0-ci"
+
+[runner]
+kind = "llama-server"
+lane = "rocm"
+
+[model]
+id = "some-model"
+
+[args]
+raw = "-ngl 99"
+
+[[history]]
+v = 1
+date = 2026-06-19
+note = "initial"

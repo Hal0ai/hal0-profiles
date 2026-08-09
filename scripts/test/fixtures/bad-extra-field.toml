@@ -1,0 +1,24 @@
+schema = 1
+
+[profile]
+slug = "bad-extra-field"
+title = "Unknown field present"
+summary = "This profile has an unknown key that is not part of the schema."
+intent = "chat"
+author = "hal0-ci"
+downloads = 12345
+
+[runner]
+kind = "llama-server"
+lane = "rocm"
+
+[model]
+id = "some-model"
+
+[args]
+raw = "-ngl 99"
+
+[[history]]
+v = 1
+date = 2026-06-19
+note = "initial"
