@@ -1,0 +1,42 @@
+schema = 1
+
+[profile]
+slug = "strix-mtp-max"
+title = "Speculative decode, everything on"
+summary = "draft-mtp with an f16 KV cache. The fastest tokens this box produces, at the cost of 19 GB resident and no room for a second big slot."
+intent = "chat"
+author = "hal0-ci"
+first_party = true
+
+[runner]
+kind = "llama-server"
+lane = "rocm"
+min_build = "b9219"
+image = "ghcr.io/hal0ai/amd-strix-halo-toolboxes:rocm-7.2.4-rocmfp4-server"
+
+[model]
+id = "chadrock3-6-35b-uncensored-mtp-strix-lean"
+compatible = ["chadrock-35b-ace-saber", "qwen3.6-35b-a3b-crown-halo-mtp-dynamic"]
+
+[args]
+raw = "-ngl 99 -c 2048 -fa 1 -ctk f16 -ctv f16 --parallel 1 -b 512 --draft-max 4 --draft-min 1 --mtp on"
+
+[[history]]
+v = 4
+date = 2026-06-19
+note = "pin build b9219 — draft-mtp accept regressed on b9101"
+
+[[history]]
+v = 3
+date = 2026-05-22
+note = "--draft-max 4 (was 8); shorter drafts accept more often here"
+
+[[history]]
+v = 2
+date = 2026-04-30
+note = "f16 KV cache — q4 cache cost 9 % accept on this pair"
+
+[[history]]
+v = 1
+date = 2026-04-11
+note = "initial"

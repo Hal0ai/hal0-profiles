@@ -1,0 +1,23 @@
+name: validate
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  profiles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - name: Validate changed profiles (PR) or all (push)
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            CHANGED=$(git diff --name-only --diff-filter=ACMR origin/${GITHUB_BASE_REF}...HEAD -- 'profiles/*.toml')
+            if [ -n "$CHANGED" ]; then npm run validate -- $CHANGED; else echo "no profile changes"; fi
+          else
+            npm run validate
+          fi

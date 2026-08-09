@@ -1,0 +1,36 @@
+schema = 1
+
+[profile]
+slug = "kv-q8-longctx"
+title = "16k context on a 35B MoE"
+summary = "q8 KV cache trades 3 % decode for context that actually holds a repo map. 22.4 GB resident at 16k."
+intent = "moe"
+author = "kyuz0"
+
+[runner]
+kind = "llama-server"
+lane = "rocm"
+min_build = "b9219"
+image = "ghcr.io/hal0ai/amd-strix-halo-toolboxes:rocm-7.2.4-rocmfp4-server"
+
+[model]
+id = "qwen3.6-35b-a3b-q4kxl"
+compatible = ["gemma-4-26b-a4b-it-q4kxl"]
+
+[args]
+raw = "-ngl 99 -c 16384 -fa 1 -ctk q8_0 -ctv q8_0 --parallel 1 -b 1024"
+
+[[history]]
+v = 3
+date = 2026-06-19
+note = "-c 16384 at q8 cache — 22.4 GB resident, 3 % decode given up"
+
+[[history]]
+v = 2
+date = 2026-05-31
+note = "-b 1024"
+
+[[history]]
+v = 1
+date = 2026-05-10
+note = "initial"

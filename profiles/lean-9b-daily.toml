@@ -1,0 +1,51 @@
+schema = 1
+
+[profile]
+slug = "lean-9b-daily"
+title = "The everyday 9B"
+summary = "6 GB resident, leaves the pool free for embed, stt and image gen. What most boxes should run on the primary slot."
+intent = "chat"
+author = "kyuz0"
+
+[runner]
+kind = "llama-server"
+lane = "rocm"
+min_build = "b9219"
+image = "ghcr.io/hal0ai/amd-strix-halo-toolboxes:rocm-7.2.4-rocmfp4-server"
+
+[model]
+id = "qwen3.5-9b-q4kxl"
+compatible = ["qwen3.5-9b-deepseek-v4-flash-mtp"]
+
+[args]
+raw = "-ngl 99 -c 16384 -fa 1 -ctk q4_0 -ctv q4_0 --parallel 1 -b 512"
+
+[[history]]
+v = 6
+date = 2026-06-18
+note = "-c 16384 — fits alongside embed and stt on 96 GB GTT"
+
+[[history]]
+v = 5
+date = 2026-05-30
+note = "drop --mlock; ZFS ARC was fighting it"
+
+[[history]]
+v = 4
+date = 2026-05-12
+note = "q4_0 KV cache, 1.4 GB back"
+
+[[history]]
+v = 3
+date = 2026-04-27
+note = "-fa 1"
+
+[[history]]
+v = 2
+date = 2026-04-15
+note = "raise -ngl to 99"
+
+[[history]]
+v = 1
+date = 2026-03-28
+note = "initial"
