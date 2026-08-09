@@ -8,6 +8,7 @@ import { validateFile, validateAll } from '../../lib/validate.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const fixtures = path.join(__dirname, 'fixtures');
+const profilesDir = path.join(__dirname, '..', '..', 'profiles');
 
 test('valid profile fixture validates successfully', () => {
   const result = validateFile(path.join(fixtures, 'strix-mtp-max.toml'));
@@ -30,6 +31,10 @@ test('bad-intent.toml: intent must be one of the enum values', () => {
   assert.ok(
     result.errors.some((e) => e.includes('profile.intent')),
     `expected an error naming profile.intent, got: ${JSON.stringify(result.errors)}`
+  );
+  assert.ok(
+    result.errors.some((e) => e.includes('profile.intent') && e.includes('"gaming"')),
+    `expected the error to include the got-value "gaming", got: ${JSON.stringify(result.errors)}`
   );
 });
 
@@ -93,4 +98,10 @@ test('validateAll: valid directory reports count and ok:true', () => {
   assert.equal(result.count, 1);
 
   fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('seed profiles directory: all 8 profiles validate', () => {
+  const result = validateAll(profilesDir);
+  assert.equal(result.ok, true, JSON.stringify(result.errors));
+  assert.equal(result.count, 8);
 });
