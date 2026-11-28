@@ -1,0 +1,22 @@
+schema = 2
+
+[profile]
+slug = "qwen3-tts"
+title = "Qwen3-TTS text-to-speech"
+summary = "Text-to-speech on the GPU with the 1.7B CustomVoice checkpoint, Ryan as the default voice and the language detected per request."
+intent = "tts"
+author = "hal0"
+first_party = true
+seed = true
+
+[runtime]
+family = "qwen3tts"
+
+[tune]
+flags = "--model_path /mnt/ai-models/local/qwen3-tts/Qwen3-TTS-12Hz-1.7B-CustomVoice --default_voice Ryan --default_language Auto"
+intent = "Qwen3-TTS"
+
+[[history]]
+v = 1
+date = 2026-11-28
+note = "as shipped in hal0 1.8.3"

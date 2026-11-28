@@ -1,0 +1,24 @@
+schema = 2
+
+[profile]
+slug = "coding"
+title = "Code generation"
+summary = "A sampler set for code (temp 0.7, top-p 0.95, top-k 40) with thinking and vision off. The context window follows the model."
+intent = "coding"
+author = "hal0"
+first_party = true
+seed = true
+
+[runtime]
+family = "llama-server"
+
+[tune]
+flags = "-fa auto -b 2048 -ub 512 --no-context-shift --temp 0.7 --top-p 0.95 --top-k 40 --seed 123"
+enable_thinking = false
+vision = "off"
+intent = "Code generation · 32K ctx"
+
+[[history]]
+v = 1
+date = 2026-11-28
+note = "as shipped in hal0 1.8.3"

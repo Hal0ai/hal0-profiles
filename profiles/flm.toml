@@ -1,0 +1,22 @@
+schema = 2
+
+[profile]
+slug = "flm"
+title = "FastFlowLM on the NPU"
+summary = "No flags, because FastFlowLM takes none. A 16K window for chat, embeddings or speech-to-text on the AMD NPU."
+intent = "chat"
+author = "hal0"
+first_party = true
+seed = true
+
+[runtime]
+family = "flm"
+
+[tune]
+ctx_size = 16384
+intent = "FLM NPU (chat/embed/STT)"
+
+[[history]]
+v = 1
+date = 2026-11-28
+note = "as shipped in hal0 1.8.3"

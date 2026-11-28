@@ -1,0 +1,22 @@
+schema = 2
+
+[profile]
+slug = "chat"
+title = "Generic chat"
+summary = "The fallback tune for a model hal0 knows nothing about: flash attention on auto and llama.cpp's default batch sizes. The context window follows the model, capped at 32K."
+intent = "chat"
+author = "hal0"
+first_party = true
+seed = true
+
+[runtime]
+family = "llama-server"
+
+[tune]
+flags = "-fa auto -b 2048 -ub 512"
+intent = "Generic chat (fallback for unknown models)"
+
+[[history]]
+v = 1
+date = 2026-11-28
+note = "as shipped in hal0 1.8.3"

@@ -1,0 +1,22 @@
+schema = 2
+
+[profile]
+slug = "comfyui"
+title = "ComfyUI image generation"
+summary = "Launch flags for the ComfyUI slot: mmap off, a bf16 VAE and node caching off, which gives up repeat-run speed to keep memory use down."
+intent = "image"
+author = "hal0"
+first_party = true
+seed = true
+
+[runtime]
+family = "comfyui"
+
+[tune]
+flags = "--disable-mmap --bf16-vae --cache-none"
+intent = "ComfyUI"
+
+[[history]]
+v = 1
+date = 2026-11-28
+note = "as shipped in hal0 1.8.3"

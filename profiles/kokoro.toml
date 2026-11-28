@@ -1,0 +1,21 @@
+schema = 2
+
+[profile]
+slug = "kokoro"
+title = "Kokoro text-to-speech"
+summary = "No flags and no model path: hal0 launches the Kokoro bundle it pulled into the model store. Runs on the CPU."
+intent = "tts"
+author = "hal0"
+first_party = true
+seed = true
+
+[runtime]
+family = "kokoro"
+
+[tune]
+intent = "Kokoro TTS"
+
+[[history]]
+v = 1
+date = 2026-11-28
+note = "as shipped in hal0 1.8.3"

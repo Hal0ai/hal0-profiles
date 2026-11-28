@@ -1,0 +1,20 @@
+schema = 2
+
+[profile]
+slug = "bad-managed-flag"
+title = "Managed flag"
+summary = "Fixture for the validator tests."
+intent = "chat"
+author = "hal0-ci"
+first_party = true
+
+[runtime]
+family = "llama-server"
+
+[tune]
+flags = "-fa auto --ctx-size=8192"
+
+[[history]]
+v = 1
+date = 2026-11-28
+note = "initial"

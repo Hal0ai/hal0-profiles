@@ -1,9 +1,9 @@
 schema = 1
 
 [profile]
-slug = "bad-missing-args"
-title = "Missing args table"
-summary = "This profile omits the required [args] table entirely."
+slug = "bad-schema-1"
+title = "Pre-1.0 shape"
+summary = "A schema 1 profile with runner, model and args tables."
 intent = "chat"
 author = "hal0-ci"
 
@@ -13,6 +13,9 @@ lane = "rocm"
 
 [model]
 id = "some-model"
+
+[args]
+raw = "-ngl 99"
 
 [[history]]
 v = 1

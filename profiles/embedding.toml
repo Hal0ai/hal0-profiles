@@ -1,0 +1,23 @@
+schema = 2
+
+[profile]
+slug = "embedding"
+title = "Pooled embeddings"
+summary = "--embedding with the micro-batch as wide as the batch, because a pooled pass runs the whole input at once. 4096-token window."
+intent = "embedding"
+author = "hal0"
+first_party = true
+seed = true
+
+[runtime]
+family = "llama-server"
+
+[tune]
+flags = "--embedding -fa auto -b 8192 -ub 8192"
+ctx_size = 4096
+intent = "Pooled embeddings"
+
+[[history]]
+v = 1
+date = 2026-11-28
+note = "as shipped in hal0 1.8.3"

@@ -1,28 +1,26 @@
-schema = 1
+schema = 2
 
 [profile]
 slug = "bad-history-order"
 title = "History not newest-first"
-summary = "This profile's history entries are ordered ascending instead of strictly descending."
+summary = "Fixture for the validator tests."
 intent = "chat"
 author = "hal0-ci"
+first_party = true
 
-[runner]
-kind = "llama-server"
-lane = "rocm"
+[runtime]
+family = "llama-server"
 
-[model]
-id = "some-model"
-
-[args]
-raw = "-ngl 99"
+[tune]
+flags = "-fa auto --parallel 1"
+ctx_size = 8192
 
 [[history]]
 v = 1
-date = 2026-06-01
+date = 2026-11-01
 note = "initial"
 
 [[history]]
 v = 2
-date = 2026-06-19
+date = 2026-11-28
 note = "bump"

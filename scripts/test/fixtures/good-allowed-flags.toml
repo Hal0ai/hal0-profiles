@@ -1,0 +1,20 @@
+schema = 2
+
+[profile]
+slug = "good-allowed-flags"
+title = "Flags that look like denied ones"
+summary = "Fixture for the validator tests."
+intent = "chat"
+author = "hal0-ci"
+first_party = true
+
+[runtime]
+family = "llama-server"
+
+[tune]
+flags = "-fa auto --chat-template-kwargs {\"a\":1} --reasoning-budget -1 --threads-batch 8 -ctk q8_0 --cache-type-k q8_0"
+
+[[history]]
+v = 1
+date = 2026-11-28
+note = "initial"

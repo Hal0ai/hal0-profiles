@@ -1,0 +1,21 @@
+schema = 2
+
+[profile]
+slug = "bad-no-tune"
+title = "No tune keys"
+summary = "Fixture for the validator tests."
+intent = "chat"
+author = "hal0-ci"
+first_party = true
+
+[runtime]
+family = "llama-server"
+
+[tune]
+intent = "chat"
+cloned_from = "chat"
+
+[[history]]
+v = 1
+date = 2026-11-28
+note = "initial"

@@ -1,0 +1,24 @@
+schema = 2
+
+[profile]
+slug = "xdna"
+title = "GGUF on the NPU"
+summary = "For the optional xdna runner. No flags, because hal0 fixes the NPU launch arguments itself. 8192-token window, vision off."
+intent = "chat"
+author = "hal0"
+first_party = true
+seed = true
+
+[runtime]
+family = "llama-server"
+
+[tune]
+ctx_size = 8192
+vision = "off"
+runner = "xdna"
+intent = "GGUF on the NPU (ggml-xdna)"
+
+[[history]]
+v = 1
+date = 2026-11-28
+note = "as shipped in hal0 1.8.3"
