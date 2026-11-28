@@ -181,3 +181,11 @@ test('profiles/: every file validates', () => {
   assert.equal(result.count, files.length);
   assert.ok(result.count > 0);
 });
+
+test('a flag name inside a quoted value is a value, not a flag', async () => {
+  const { deniedFlags, flagTokens } = await import('../../lib/validate.mjs');
+  const flags = `-fa auto --chat-template-kwargs '{"note": "use -ngl 99"}' --grammar "root ::= -t"`;
+  assert.deepEqual(deniedFlags(flags), []);
+  assert.equal(flagTokens(flags).length, 6);
+  assert.equal(deniedFlags(`${flags} -ngl 99`).length, 1);
+});

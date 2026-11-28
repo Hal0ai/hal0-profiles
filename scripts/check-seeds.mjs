@@ -53,7 +53,7 @@ export function compareSeeds(upstream, registry) {
     }
   }
   for (const slug of Object.keys(registry).sort()) {
-    if (registry[slug].seed === true && !(slug in upstream)) {
+    if (registry[slug].seed === true && !Object.hasOwn(upstream, slug)) {
       diffs.push(`profiles/${slug}.toml: profile.seed: true, but hal0 has no seed named "${slug}"`);
     }
   }

@@ -36,7 +36,7 @@ reasoning_effort = "medium"       # default | minimal | low | medium | high | xh
 reasoning_budget = -1             # -1 for unlimited, or a token count
 vision = "off"                    # auto | off
 speculation = "auto"              # auto | off | ngram
-runner = "halogen"                # a runner registry key, never an image; only "halogen" is cross-checked here
+runner = "xdna"                   # optional; a runner registry key, never an image ("halogen" needs family = "halogen")
 cloned_from = "utility"           # the profile this one was cloned from
 intent = "Reasoning-ON workload"  # the free-text intent hal0 stores with the profile
 
