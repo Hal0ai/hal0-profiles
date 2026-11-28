@@ -4,15 +4,27 @@
   "title": "hal0 profile",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema", "profile", "runner", "model", "args", "history"],
+  "required": [
+    "schema",
+    "profile",
+    "runtime",
+    "tune",
+    "history"
+  ],
   "properties": {
     "schema": {
-      "const": 1
+      "const": 2
     },
     "profile": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["slug", "title", "summary", "intent", "author"],
+      "required": [
+        "slug",
+        "title",
+        "summary",
+        "intent",
+        "author"
+      ],
       "properties": {
         "slug": {
           "type": "string",
@@ -28,7 +40,19 @@
         },
         "intent": {
           "type": "string",
-          "enum": ["chat", "coding", "agent", "vision", "draft", "moe", "embedding"]
+          "enum": [
+            "chat",
+            "coding",
+            "agent",
+            "utility",
+            "memory",
+            "vision",
+            "embedding",
+            "reranking",
+            "tts",
+            "stt",
+            "image"
+          ]
         },
         "author": {
           "type": "string",
@@ -37,42 +61,108 @@
         "first_party": {
           "type": "boolean",
           "default": false
+        },
+        "seed": {
+          "type": "boolean",
+          "default": false,
+          "description": "true when this file reproduces a profile built into hal0 (same name, same tune)"
         }
       }
     },
-    "runner": {
+    "runtime": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "lane"],
+      "required": [
+        "family"
+      ],
       "properties": {
-        "kind": {
+        "family": {
           "type": "string",
-          "enum": ["llama-server", "flm", "onnx", "vllm"]
+          "enum": [
+            "llama-server",
+            "flm",
+            "kokoro",
+            "moonshine",
+            "qwen3tts",
+            "comfyui",
+            "halogen"
+          ]
         },
-        "lane": {
+        "min_hal0": {
           "type": "string",
-          "enum": ["rocm", "vulkan_radv", "default", "npu"]
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      }
+    },
+    "tune": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The hal0 profile body, key for key (ProfileConfig, profile schema 2).",
+      "properties": {
+        "flags": {
+          "type": "string"
         },
-        "min_build": {
+        "ctx_size": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 16777216
+        },
+        "enable_thinking": {
+          "type": "boolean"
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "enum": [
+            "default",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
+        "reasoning_budget": {
+          "type": "integer",
+          "minimum": -1,
+          "maximum": 16777216
+        },
+        "vision": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "off"
+          ]
+        },
+        "speculation": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "off",
+            "ngram"
+          ]
+        },
+        "runner": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "cloned_from": {
           "type": "string",
           "minLength": 1
         },
-        "image": {
-          "type": "string",
-          "minLength": 1
+        "intent": {
+          "type": "string"
         }
       }
     },
     "model": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id"],
+      "required": [
+        "id"
+      ],
       "properties": {
         "id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "quant": {
           "type": "string",
           "minLength": 1
         },
@@ -85,37 +175,17 @@
         }
       }
     },
-    "args": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["raw"],
-      "properties": {
-        "raw": {
-          "type": "string",
-          "minLength": 1
-        }
-      }
-    },
-    "requires": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "gtt_gb": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "exclusive": {
-          "type": "boolean"
-        }
-      }
-    },
     "history": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["v", "date", "note"],
+        "required": [
+          "v",
+          "date",
+          "note"
+        ],
         "properties": {
           "v": {
             "type": "integer",

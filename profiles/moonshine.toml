@@ -1,0 +1,22 @@
+schema = 2
+
+[profile]
+slug = "moonshine"
+title = "Moonshine speech-to-text"
+summary = "Speech-to-text on the CPU from an ONNX bundle you stage under the model store. The flags name the bundle and its base checkpoint."
+intent = "stt"
+author = "hal0"
+first_party = true
+seed = true
+
+[runtime]
+family = "moonshine"
+
+[tune]
+flags = "--model_path /mnt/ai-models/local/moonshine --model_arch base"
+intent = "Moonshine STT (CPU)"
+
+[[history]]
+v = 1
+date = 2026-11-28
+note = "as shipped in hal0 1.8.3"

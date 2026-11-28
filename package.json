@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test 'scripts/test/**/*.mjs'",
-    "validate": "node scripts/validate.mjs"
+    "validate": "node scripts/validate.mjs",
+    "check:seeds": "node scripts/check-seeds.mjs"
   },
   "dependencies": {
     "ajv": "^8.17.1",

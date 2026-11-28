@@ -1,0 +1,21 @@
+schema = 2
+
+[profile]
+slug = "bad-halogen-runner-mismatch"
+title = "Halogen runner on another family"
+summary = "Fixture for the validator tests."
+intent = "chat"
+author = "hal0-ci"
+first_party = true
+
+[runtime]
+family = "llama-server"
+
+[tune]
+flags = "-fa auto"
+runner = "halogen"
+
+[[history]]
+v = 1
+date = 2026-11-28
+note = "initial"

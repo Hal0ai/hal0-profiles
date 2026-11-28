@@ -1,0 +1,25 @@
+schema = 2
+
+[profile]
+slug = "memory"
+title = "Memory extraction, 32K"
+summary = "Thinking and vision off, a 32K window and a single sequence. The profile of the memory slot that does extraction for the memory engine."
+intent = "memory"
+author = "hal0"
+first_party = true
+seed = true
+
+[runtime]
+family = "llama-server"
+
+[tune]
+flags = "-fa auto -b 2048 -ub 512 --parallel 1"
+ctx_size = 32768
+enable_thinking = false
+vision = "off"
+intent = "Memory extraction · 32K ctx"
+
+[[history]]
+v = 1
+date = 2026-11-28
+note = "as shipped in hal0 1.8.3"

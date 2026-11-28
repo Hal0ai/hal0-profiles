@@ -1,0 +1,25 @@
+schema = 2
+
+[profile]
+slug = "halogen"
+title = "Qwen3.8-Flash-Next on halogen"
+summary = "For the optional halogen engine. The flags are HALOGEN_ environment tokens, not llama-server flags: a 262,144-position KV pool and two slots keep one full conversation warm. Sized for a 128 GB box."
+intent = "chat"
+author = "hal0"
+first_party = true
+seed = true
+
+[runtime]
+family = "halogen"
+
+[tune]
+flags = "HALOGEN_KV_POOL_POSITIONS=262144 HALOGEN_KV_SLOTS=2 HALOGEN_MAX_TOK=16384 HALOGEN_WEIGHTS_LOCK=1"
+ctx_size = 262144
+vision = "auto"
+runner = "halogen"
+intent = "Qwen3.8-Flash-Next on halogen · share-a-third layout (one full conversation warm; about 70 GiB on ht43)"
+
+[[history]]
+v = 1
+date = 2026-11-28
+note = "as shipped in hal0 1.8.3"

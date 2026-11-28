@@ -1,0 +1,25 @@
+schema = 2
+
+[profile]
+slug = "chat-long-context"
+title = "Long-context chat, 128K"
+summary = "A q8 KV cache and no context shift, tuned for a 128K window. Vision stays on auto."
+intent = "chat"
+author = "hal0"
+first_party = true
+
+[runtime]
+family = "llama-server"
+min_hal0 = "1.5.0"
+
+[tune]
+flags = "-fa auto -ctk q8_0 -ctv q8_0 -b 2048 -ub 512 --no-context-shift"
+ctx_size = 131072
+vision = "auto"
+speculation = "auto"
+intent = "Long-context chat · tuned for 128K ctx"
+
+[[history]]
+v = 1
+date = 2026-11-28
+note = "as published in hal0's community/addons"

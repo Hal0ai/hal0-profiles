@@ -1,0 +1,25 @@
+schema = 2
+
+[profile]
+slug = "moe"
+title = "MoE models, 32K"
+summary = "Deterministic sampling with reasoning off for a mixture-of-experts model at a 32K window. Vision off."
+intent = "chat"
+author = "hal0"
+first_party = true
+
+[runtime]
+family = "llama-server"
+min_hal0 = "1.5.0"
+
+[tune]
+flags = "-fa auto -b 2048 -ub 512 --reasoning off --reasoning-budget -1 --no-context-shift --temp 0 --top-p 0.95 --top-k 20 --seed 123"
+ctx_size = 32768
+vision = "off"
+speculation = "auto"
+intent = "Generic MoE workload · tuned for 32K ctx"
+
+[[history]]
+v = 1
+date = 2026-11-28
+note = "as published in hal0's community/addons"

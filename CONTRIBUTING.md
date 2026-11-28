@@ -2,14 +2,18 @@
 
 ## Submitting a profile
 
-Right now the submission path is manual, plain git:
+A registry profile is a hal0 tune. Export it from a box where it works, then add it here.
 
-1. Fork this repo.
-2. Add `profiles/<your-slug>.toml`, following the format documented in [README.md](README.md). `slug` must match the filename stem and match `^[a-z0-9][a-z0-9-]{2,63}$`.
-3. Run `npm install && npm run validate` locally and fix everything it reports before opening a PR — the validator prints file, field path, and expected-vs-got for every error.
-4. Open a PR against `main` using the PR template. Fill in what the profile trades, the hardware you tested on, and (if the profile's history note references a measurement) the exact `hal0 bench` invocation used to produce it.
+1. Export the profile from your hal0 box with `POST /api/profiles/{name}/export`. `hal0 profile show <name>` prints the same settings.
+2. Fork this repo and add `profiles/<your-slug>.toml`, following the format in [README.md](README.md). Copy the keys of the exported `profile` object into `[tune]` unchanged. Fill in `[profile]`, `[runtime]` and `[[history]]` yourself. `slug` must match the filename stem and `^[a-z0-9][a-z0-9-]{2,63}$`.
+3. Run `npm ci && npm run validate` and fix everything it reports. The validator prints the file, the field path, and what it expected against what it got.
+4. Open a PR against `main` using the PR template. Say what the tune is for, what it trades away, and what hardware and model you used it on.
 
-Do not include bench numbers (tps, TTFT, memory) in the profile file itself — those belong in bench data and join to the profile by `slug` at build time. See the "Bench numbers are a join, not a field" section in the README.
+You can also use the web door at [hal0.dev/profiles/submit](https://hal0.dev/profiles/submit). It validates your profile in the browser and then continues on GitHub.
+
+Do not put flags in `[tune].flags` that the README lists as refused (placement, hal0-managed flags, model facts). Do not put throughput, latency or memory numbers in the profile file. Those belong in bench data and are joined to the profile by `slug`. See "Bench numbers are a join, not a field" in the README.
+
+Only maintainers set `first_party` and `seed`. `seed = true` is for files that reproduce a profile built into hal0, and `npm run check:seeds` compares them with hal0.
 
 ## Review policy
 
@@ -18,13 +22,4 @@ CI (`.github/workflows/validate.yml`) runs the validator's test suite and valida
 - **Green CI + returning submitter** (you've had a profile merged before): auto-mergeable.
 - **First-time submitter**, or anything CI flags as anomalous: held for a maintainer to review by hand.
 
-This mirrors the review policy used for the benchmark data repo — the queue is just the PR list, and the goal is to keep the bar low for repeat contributors while a human looks at first submissions.
-
-## Submission doors are coming
-
-The manual fork-and-PR flow above is not meant to be permanent — don't build tooling that assumes it's the only way in. Two more doors are planned:
-
-- **CLI:** `hal0 profile share` — device-flow GitHub auth, then the CLI forks, branches, and opens the PR for you.
-- **Web upload:** a page on hal0.dev — sign in with GitHub, submit the profile through a form, and a GitHub App opens the PR on your behalf (you're credited as author).
-
-Both will land as thin wrappers around the same validation and review flow described above; the manual path will keep working after they ship.
+This mirrors the review policy used for the benchmark data repo. The queue is the PR list. The bar stays low for repeat contributors, and a human looks at first submissions.

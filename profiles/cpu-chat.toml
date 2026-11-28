@@ -1,0 +1,22 @@
+schema = 2
+
+[profile]
+slug = "cpu-chat"
+title = "CPU-safe chat"
+summary = "Small batches and eight batch threads for a slot that runs on the CPU. The context window follows the model."
+intent = "chat"
+author = "hal0"
+first_party = true
+seed = true
+
+[runtime]
+family = "llama-server"
+
+[tune]
+flags = "--threads-batch 8 -b 256 -ub 256"
+intent = "CPU-safe chat"
+
+[[history]]
+v = 1
+date = 2026-11-28
+note = "as shipped in hal0 1.8.3"
